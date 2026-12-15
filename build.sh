@@ -7,4 +7,4 @@ aapt package -f -M AndroidManifest.xml -S res -A assets -I $J -F build/base.apk
 (cd build && aapt add base.apk classes.dex)
 zipalign -f 4 build/base.apk build/aligned.apk
 [ -f key.jks ] || keytool -genkeypair -keystore key.jks -storepass android -keypass android -alias a -keyalg RSA -keysize 2048 -validity 10000 -dname CN=AminoDarling
-apksigner sign --ks key.jks --ks-pass pass:android --out ChessVsAnime.apk build/aligned.apk
+apksigner sign --ks key.jks --ks-pass pass:android --out Checkverse.apk build/aligned.apk

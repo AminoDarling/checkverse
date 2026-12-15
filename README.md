@@ -47,7 +47,7 @@
 ## 📥 Installation
 
 ### Quick Install (APK)
-1. Download the latest `ChessVsAnime.apk` from [Releases](https://github.com/AminoDarling/checkverse/releases)
+1. Download the latest `Checkverse.apk` from [Releases](https://github.com/AminoDarling/checkverse/releases)
 2. Enable **Install from Unknown Sources** in Android Settings
 3. Install and play!
 
@@ -83,7 +83,7 @@ chmod +x build.sh
 ### Build Output
 | File | Description |
 |------|-------------|
-| `ChessVsAnime.apk` | Unsigned, unaligned debug APK |
+| `Checkverse.apk` | Signed release APK |
 | `build/aligned.apk` | Zipaligned release-ready APK |
 | `build/base.apk` | Intermediate build artifact |
 
@@ -93,8 +93,8 @@ chmod +x build.sh
 keytool -genkey -v -keystore key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias checkverse
 
 # Sign & verify
-apksigner sign --ks key.jks --out ChessVsAnime-signed.apk build/aligned.apk
-apksigner verify ChessVsAnime-signed.apk
+apksigner sign --ks key.jks --out Checkverse-signed.apk build/aligned.apk
+apksigner verify Checkverse-signed.apk
 ```
 
 ---
@@ -129,7 +129,7 @@ checkverse/
 ├── build.sh                # Automated build script
 ├── AndroidManifest.xml     # App permissions & configuration
 ├── key.jks                 # Debug signing keystore
-└── ChessVsAnime.apk        # Prebuilt release APK
+└── Checkverse.apk          # Prebuilt release APK
 ```
 
 ### Architecture Overview

@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.aminodarling.chessanime" android:versionCode="26" android:versionName="5.5">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.aminodarling.checkverse" android:versionCode="26" android:versionName="5.5">
 <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <application android:label="Checkverse" android:icon="@drawable/icon" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
