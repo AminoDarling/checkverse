@@ -34,7 +34,7 @@
 
 <div align="center">
 
-| Light Theme | Dark Theme | Character Select | In-Game Dialogue |
+| Main Menu | Selection | Characters | Game |
 |:---:|:---:|:---:|:---:|
 | ![Main Menu](screenshots/main.png) | ![Select](screenshots/select.png) | ![Characters ](screenshots/character.png) | ![Game](screenshots/play.png) |
 
