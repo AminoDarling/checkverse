@@ -36,9 +36,9 @@
 
 | Light Theme | Dark Theme | Character Select | In-Game Dialogue |
 |:---:|:---:|:---:|:---:|
-| ![Light](screenshots/light-theme.png) | ![Dark](screenshots/dark-theme.png) | ![Select](screenshots/character-select.png) | ![Dialogue](screenshots/dialogue.png) |
+| ![Main Menu](screenshots/main.png) | ![Select](screenshots/select.png) | ![Characters ](screenshots/character.png) | ![Game](screenshots/play.png) |
 
-*Add screenshots to `screenshots/` folder to showcase the app*
+
 
 </div>
 
