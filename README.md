@@ -87,17 +87,7 @@ chmod +x build.sh
 | `build/aligned.apk` | Zipaligned release-ready APK |
 | `build/base.apk` | Intermediate build artifact |
 
-### Signing for Release
-```bash
-# Generate a keystore (one-time)
-keytool -genkey -v -keystore key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias checkverse
 
-# Sign & verify
-apksigner sign --ks key.jks --out Checkverse-signed.apk build/aligned.apk
-apksigner verify Checkverse-signed.apk
-```
-
----
 
 ## 🎮 Meet the Characters
 
@@ -148,34 +138,6 @@ checkverse/
 │  └───────────────────────────────────┘  │
 └─────────────────────────────────────────┘
 ```
-
----
-
-## 🎨 Theming & Customization
-
-The app uses CSS custom properties for seamless light/dark switching:
-
-```css
-:root {
-  --bg-primary: #fafafa;
-  --bg-surface: #ffffff;
-  --text-primary: #1a1a1a;
-  --accent: #007aff;
-  --piece-light: #f5f5f5;
-  --piece-dark: #333333;
-}
-
-[data-theme="dark"] {
-  --bg-primary: #1c1c1e;
-  --bg-surface: #2c2c2e;
-  --text-primary: #f5f5f5;
-  --accent: #0a84ff;
-  --piece-light: #e8e8e8;
-  --piece-dark: #1a1a1a;
-}
-```
-
-Modify `assets/index.html` to add new themes or tweak the color palette.
 
 ---
 
