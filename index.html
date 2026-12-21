@@ -30,7 +30,11 @@ h2+.card,.card:first-child{border-top-left-radius:12px;border-top-right-radius:1
 .card:last-child,.card:has(+:not(.card)){border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 .gn{flex:1;min-width:0}.gn b{display:block;font-weight:400}.gn small{display:block;font-size:13px;color:var(--mut)}
 .card small{color:var(--mut)}.elo{font-style:normal;font-size:15px;color:var(--mut)}
-#list em::after{content:"  ›";opacity:.6}#list .card+.card::before{left:90px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+#list .card{flex-direction:column;gap:6px;padding:8px 8px 12px;border-radius:16px;text-align:center}
+#list .card::before{content:none}
+#list .tp{width:100%;height:160px;border-radius:12px;font-size:34px}
+#list .elo{font-size:13px}
 .tp{flex:none;display:grid;place-items:center;width:60px;height:84px;overflow:hidden;border-radius:8px;background:var(--fill);color:var(--mut);font-weight:600}
 .tp img,.av img{width:100%;height:100%;object-fit:contain}
 .av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:54px;overflow:hidden;border-radius:10px;background:var(--fill);color:var(--mut);font-weight:600}
@@ -94,7 +98,8 @@ h2+.card,.card:first-child{border-top-left-radius:12px;border-top-right-radius:1
 #toast .av{width:52px;height:64px}#toast b,#toast small,#toast i,#toast strong{display:block;font-style:normal;font-size:14px}#toast small{font-size:12px;color:var(--mut)}#toast strong{color:var(--tint)}
 #end{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:rgba(0,0,0,.55);backdrop-filter:blur(24px);color:#fff}
 #end b{font-size:44px}#end.lose b{color:var(--red)}#end span{font-size:44px;letter-spacing:6px;color:#ff9f0a}#end small{opacity:.6}
-.erow{display:flex;gap:10px;width:min(80vw,300px)}.erow button{flex:1;background:var(--mat);backdrop-filter:blur(30px) saturate(180%);color:#fff;font-weight:600}#erev{opacity:.7;text-decoration:underline;margin-top:2px}
+.track-name{color:var(--fg)}
+.erow{display:flex;flex-direction:column;gap:10px;width:min(80vw,300px)}.erow button{background:var(--mat);backdrop-filter:blur(30px) saturate(180%);color:#fff;font-weight:600}#erev{opacity:.7;text-decoration:underline;margin-top:2px}
 #end i{position:absolute;left:50%;top:45%;width:8px;height:8px;border-radius:2px;background:#ff9f0a;animation:burst 1.7s var(--d) ease-out both}#end i:nth-of-type(3n){background:#64d2ff}#end i:nth-of-type(3n+1){background:#ff375f}
 #game.glitch{animation:glitch .8s linear 2}#game.glitch .nm b{text-shadow:2px 0 #f0f,-2px 0 #0ff}
 #pp button{min-width:56px;font-size:32px;color:var(--fg)}
@@ -310,6 +315,7 @@ const MORE={
 const PT={c:"cold",t:"tact",s:"sci",i:"idiot",u:"cute",p:"proud",r:"trick",g:"sage",h:"shy",o:"stoic",d:"deadpan",b:"bubbly"};
 for(const s in MORE){const base=CH.find(c=>c[1]==s);for(const e of MORE[s].split(",")){const[n,elo,p]=e.split(":");CH.push([n,s,+elo,base[3],base[4]]);AK[n]=PT[p]}}
 for(const[n,elo,icon,p]of[["Monika",1850,"","trick"],["Yuri",1350,"","shy"],["Natsuki",900,"","proud"],["Sayori",600,"","bubbly"]]){CH.push([n,"Doki Doki Literature Club",elo,icon,"g"]);AK[n]=p}
+for(const[n,elo,p]of[["Special Week",1200,"b"],["Silence Suzuka",1700,"o"],["Tokai Teio",1500,"t"],["Mejiro McQueen",1650,"p"],["Gold Ship",1300,"r"],["Vodka",1550,"d"],["Daiwa Scarlet",1600,"p"],["Haru Urara",600,"b"]]){CH.push([n,"Uma Musume: Pretty Derby",elo,"","a"]);AK[n]=p}
 const MID={cold:"Hide your king. It won’t help.|Another queen. Another variable.|My queen. That was bait. Obviously.|You’re stalling. I can wait.|Your pattern is predictable.|Every move reveals more of you.|I’ve seen where this ends.",tact:"Castled. Safety first.|A promotion. The plan accounted for it.|My queen? Hm. Recalculating.|Take your time. I’m thinking too.|Let’s see how this opens up.|Every piece has its role.|A quiet move can be the strongest.",sci:"King and rook, swapped. Elegant!|New queen, new variable!|My queen?! Add that to the data!|Still processing? Me too!|Hypothesis: you’ll sacrifice soon.|Chess is just physics with tiny wooden horses.|Fascinating pattern forming!",idiot:"Why did the king and that tower swap?|The little guy got promoted! Awesome!|My queen?! She was the strong one!|Hello? Did you fall asleep?|I’m hungry. Is there a snack break?|Which one is the bishop again?|I’m just going to attack, okay?",cute:"Castling! I learned that today!|Yay, my pawn grew up!|N-no, not my queen!|Take your time, I can wait! Hehe~|Chess is like cats, don’t you think?|This is fun, right? Right?|I’ll try my very best!",proud:"A king retreats only by choice.|Behold, a new queen at my command!|You dare take my queen?!|Does the commoner need more time?|Your moves are… adorable, really.|I expected more from you.|Kneel before the board!",trick:"A little shuffle. Don’t mind me.|Oh, a promotion! Surprise!|My queen? A gift, darling.|Still thinking? Tease me more.|Let’s make this interesting. A wager?|I like it when you look nervous.|Nothing is a coincidence. Or is it?",sage:"A king’s safety is quiet wisdom.|A humble pawn reaches the end of its path.|The queen has fallen. The game goes on.|Patience is its own strength.|Every piece holds a lesson.|Long games reward the calm.|Thoughtful. I like that.",shy:"U-um, castling is allowed, right?|It became a queen! Is that okay?|N-no… my queen…|U-um… are you still there?|Sorry for taking so long to blink…|I’ll just… make my move quietly.|P-please don’t look at me too much…",stoic:"King secured.|Promoted.|The queen is lost. Continue.|…Time passes.|…Nothing to say.|Keep going.|Hm.",deadpan:"Castled. Thrilling, I know.|A promotion. Congratulations to me.|There goes my queen. Great.|Are you asleep? Because I could be.|This is taking a while.|I could be doing something else.|Move. Please.",bubbly:"Castle swap! So cool!|Look, my pawn made it!|Noooo, not my queen!|Hellooo? Are you still there?|This is the best game ever!|I’m having sooo much fun!|Let’s goooo!"};
 const QA={cold:[["Tell me: would you sacrifice a friend to win?","Never.","Sentiment. How useful. For me.","If I had to.","Honest. I might respect you."],["Do you believe in coincidence?","Yes.","Then you’ve already lost.","No.","Good. Then you know I wanted that move."]],tact:[["A piece must be lost to win. Which do you give?","A pawn.","Wise. Small price, big payoff.","Whatever works.","Pragmatic. Dangerous."],["Plan or improvise?","Plan.","A kindred mind.","Improvise.","Bold. I’ll prepare for chaos."]],sci:[["Quick test: speed of light?","About 300,000 km/s!","Correct! Ten data points for you.","No idea.","300,000 km/s. Write it down!"],["Do aliens exist?","Definitely!","Statistically, yes. I like you.","Doubt it.","The universe is big. Revisit that."]],idiot:[["Hey, what’s your favorite food?","Pizza!","Pizza?! Let’s eat after this!","Rice.","Rice is good too! Now I’m hungry."],["Wanna be friends?","Sure!","Awesome! Friends fight fair!","After I win.","Ha! You’re on!"]],cute:[["Do you like sweets?","Love them!","Yay! We’re friends now!","Not really.","Eh?! More for me, then!"],["Are you having fun?","Yes!","Me too! Hehe~","A bit nervous.","Don’t worry, me too!"]],proud:[["Do you know who you’re facing?","A genius.","Correct. At least you know.","A fraud.","Insolent! I will remember this."],["What would you do with absolute power?","Rule fairly.","Naive, but amusing.","Share it.","Fool. …An interesting fool."]],trick:[["Care for a wager on this game?","Sure.","Excellent. I never lose.","No thanks.","Wise. How boring."],["Do you trust me?","Yes.","Oh, how sweet. How foolish.","No.","Smart. Keep it up."]],sage:[["What is a good move worth, if the game is lost?","Everything.","A fine answer.","Nothing.","A sharp view. I disagree."],["Winning or understanding?","Winning.","Honest. That has value too.","Understanding.","Then you’ve already won something."]],shy:[["U-um… do you want to be friends?","Yes!","R-really?! Thank you!","Maybe.","O-okay… that’s fair."],["Am I… doing okay?","You’re great.","E-eh?! Thank you…","Not really.","Ugh… I’ll try harder…"]],stoic:[["…Why do you play?","To win.","Hm. Fair.","For fun.","…A good reason."],["Do you fear losing?","Yes.","Honest. Good.","No.","We’ll see."]],deadpan:[["Do you ever just want to go home?","Always.","Finally, someone gets it.","Never.","Impressive. And exhausting."],["Is this game worth it?","Yes.","Debatable, but fine.","No.","Agreed. Keep playing anyway."]],bubbly:[["Hey, favorite color?","Blue!","Cool! Mine changes daily!","Red!","Ooh, bold!"],["Rematch after this?","Yes!","Promise? Pinky swear!","Maybe.","Ehh, I’ll convince you!"]]},MD={};
 for(const k in MID)MD[k]=MID[k].split("|");
@@ -423,23 +429,39 @@ $("mub").onclick=()=>{musicOff=!musicOff;$("mub").classList.toggle("off",!!music
 $("mu").onclick=()=>{mute=!mute;$("mu").classList.toggle("off",!!mute)};
 // Chat sits under the opponent's card; the sound button joins the other buttons.
 $("nt").after($("say"));
-// Dark ambient theme, generated live. Plays only on the game screen.
-let bgm,beat=0,held=0;
+// Dark ambient theme, generated live, several tracks that keep playing on every screen.
+const TRACKS=[
+ {name:"Hollow Vigil",f:[73.4,73.9,110,146.2],cut:450,notes:[293.7,349.2,392,440,466.2],every:3,lfo:.06,depth:220},
+ {name:"Faded Spire",f:[65.4,98,130.8],cut:320,notes:[349.2,392,466.2,523.3],every:4,lfo:.045,depth:160},
+ {name:"Pale Hour",f:[82.4,82.4,123.5,164.8],cut:600,notes:[261.6,311.1,392,415.3],every:2,lfo:.08,depth:300},
+ {name:"Still Water",f:[55,82.5,110],cut:260,notes:[220,261.6,329.6],every:5,lfo:.03,depth:120},
+ {name:"Cold Static",f:[92.5,92.5,138.6,185],cut:520,notes:[369.9,440,493.9,554.4],every:3,lfo:.1,depth:260},
+];
+let bgm,beat=0,held=0,track=Math.random()*TRACKS.length|0,trackUntil=0;
 function hold(v){held=v;if(AC)v?AC.suspend():AC.resume()}
 document.addEventListener("visibilitychange",()=>hold(document.hidden));
-function makeBgm(){
- const out=AC.createGain(),lp=AC.createBiquadFilter(),echo=AC.createDelay(2),fb=AC.createGain();
- out.gain.value=0;lp.type="lowpass";lp.frequency.value=450;lp.connect(out);out.connect(AC.destination);
- for(const f of[73.4,73.9,110,146.2]){const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.value=.22;o.connect(g);g.connect(lp);o.start()}
- const lfo=AC.createOscillator(),depth=AC.createGain();lfo.frequency.value=.06;depth.gain.value=220;lfo.connect(depth);depth.connect(lp.frequency);lfo.start();
+function makeBgm(t){
+ const out=AC.createGain(),lp=AC.createBiquadFilter(),echo=AC.createDelay(2),fb=AC.createGain(),osc=[];
+ out.gain.value=0;lp.type="lowpass";lp.frequency.value=t.cut;lp.connect(out);out.connect(AC.destination);
+ for(const f of t.f){const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.value=.22;o.connect(g);g.connect(lp);o.start();osc.push(o)}
+ const lfo=AC.createOscillator(),depth=AC.createGain();lfo.frequency.value=t.lfo;depth.gain.value=t.depth;lfo.connect(depth);depth.connect(lp.frequency);lfo.start();osc.push(lfo);
  echo.delayTime.value=.75;fb.gain.value=.45;echo.connect(fb);fb.connect(echo);echo.connect(out);
- return{out,echo}}
+ return{out,echo,notes:t.notes,every:t.every,osc}}
+function killBgm(b){b.out.gain.setTargetAtTime(0,AC.currentTime,.5);setTimeout(()=>b.osc.forEach(o=>{try{o.stop()}catch(e){}}),900)}
+function nextTrack(){
+ if(bgm)killBgm(bgm);bgm=null;
+ if(TRACKS.length>1){let n=track;while(n==track)n=Math.random()*TRACKS.length|0;track=n}
+ trackUntil=Date.now()+(90+Math.random()*60)*1000;
+ updateTrackLabels()}
+nextTrack();
+function updateTrackLabels(){document.querySelectorAll(".track-name").forEach(e=>e.textContent=TRACKS[track].name)}
 setInterval(()=>{
  if(held)return;
- if(musicOff||$("game").style.display=="none"){if(bgm)bgm.out.gain.setTargetAtTime(0,AC.currentTime,.3);return}
- try{ac();bgm=bgm||makeBgm();bgm.out.gain.setTargetAtTime(.16,AC.currentTime,1.5);
-  if(++beat%3)return;
-  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,N=[293.7,349.2,392,440,466.2];
+ if(Date.now()>trackUntil)nextTrack();
+ if(musicOff){if(bgm)bgm.out.gain.setTargetAtTime(0,AC.currentTime,.3);return}
+ try{ac();if(!bgm)bgm=makeBgm(TRACKS[track]);bgm.out.gain.setTargetAtTime(.16,AC.currentTime,1.5);
+  if(++beat%bgm.every)return;
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,N=bgm.notes;
   o.frequency.value=N[Math.random()*N.length|0];
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.4);g.gain.exponentialRampToValueAtTime(.001,t+3);
   o.connect(g);g.connect(bgm.out);g.connect(bgm.echo);o.start(t);o.stop(t+3.1)}catch(e){}},1000);
@@ -536,7 +558,7 @@ function wsel(a,b){wp=[a,b];const o=(k,t,u,e)=>`<button class="card opt" data-w=
  $("w4").innerHTML=o(0,n(a),"plays White, "+n(b)+" plays Black",CH[a][2])+o(1,n(b),"plays White, "+n(a)+" plays Black",CH[b][2])+o(2,"Random","Colours are drawn by lot","?");show("s4")}
 function show(x){["s1","s2","s3","s4","s5"].forEach(i=>$(i).style.display=i==x?"":"none");scrollTo(0,0)}
 function menu(){const g={a:{},g:{}};CH.forEach((c,i)=>{(g[c[4]][c[1]]=g[c[4]][c[1]]||[]).push(i)});let h="";
- for(const t of["a","g"]){if(fk&&fk!=t)continue;const ks=Object.keys(g[t]).sort();if(ks.length)h+=`<h2>${t=="a"?"Anime":"Games"}</h2>`+ks.map(k=>`<button class="card" data-g="${encodeURIComponent(k)}"><div class="gn"><b>${k}</b></div><em class="elo">${g[t][k].length}</em></button>`).join("")}
+ for(const t of["a","g"]){if(fk&&fk!=t)continue;const ks=Object.keys(g[t]).sort();if(ks.length)h+=`<h2>${t=="a"?"Anime":"Games"}</h2>`+ks.map(k=>`<button class="card" data-g="${encodeURIComponent(k)}" data-r="${g[t][k].length>=8?4:g[t][k].length>=6?3:g[t][k].length>=4?2:1}"><span><b>${esc(k)}</b></span><em class="elo">${g[t][k].length} characters</em></button>`).join("")}
  $("list").innerHTML=h}
 function chars(k){$("t3").textContent=k;$("cl").innerHTML=CH.map((c,i)=>[c,i]).filter(x=>x[0][1]==k).sort((a,b)=>b[0][2]-a[0][2]).map(card).join("");loadCharacterImages($("cl"))}
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -617,7 +639,8 @@ $("hp").onclick=()=>{if(over||busy||!me||G.t!=me||pend)return;const pool=CH.filt
  const a=hlines(h);helperShow(h,a[Math.random()*a.length|0],m);snd("sel")};
 const SPD=[["Fast",800],["Normal",2500],["Slow",4500]];let spi=1,wd=SPD[1][1];
 $("sp").onclick=()=>{spi=(spi+1)%3;wd=SPD[spi][1];$("sp").textContent=" "+SPD[spi][0]};
-$("cf").onclick=()=>{over=1;ppHide();wa=null;mh();show("s2");$("game").style.display="none";$("menu").style.display=""};
+function toSelect(){$("end")?.remove();over=1;ppHide();wa=null;mh();show("s2");$("game").style.display="none";$("menu").style.display=""}
+$("cf").onclick=toSelect;
 $("tm").onclick=e=>{const v=e.target.dataset.t;if(v===undefined)return;tmo=+v;[...$("tm").children].forEach(b=>b.classList.toggle("on",b==e.target))};
 $("qa").onclick=e=>{const b=e.target.closest("button");if(!b||!qc)return;bub(qc[+b.dataset.a+1]);const r=qc;qHide()};
 $("nw").onclick=()=>{$("gm").style.display="flex"};
@@ -627,9 +650,9 @@ function home(){$("menu").style.display=$("game").style.display="none";$("home")
 function enter(f){$("home").style.display="none";$("menu").style.display="";f()}
 const RT=document.documentElement,dkm=()=>RT.dataset.theme?RT.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
 function thm(v){RT.dataset.theme=v}
-function pnl(k){const h={set:'<h2>Settings</h2><div class="row"><button data-p="light">Light</button><button data-p="dark">Dark</button><button class="sws'+(mute?" off":"")+'" data-p="snd">Piece sounds</button><button class="sws'+(musicOff?" off":"")+'" data-p="mus">Music</button></div>',about:'<h2>About</h2><p>Play chess against anime and game characters, each rated by how they would play. Or watch two of them fight it out.</p>',credits:'<h2>Credits</h2><div class="cred"><p><b>Checkverse</b></p><p>Dreamed up, directed, and endlessly revised by <b>AminoDarling</b> — every character, rule and pixel in this app started as something they asked for.</p><p>Built by <b>Claude</b>, an AI by Anthropic, one request at a time.</p><p class="mut sm">All characters and series belong to their original creators. This is an unofficial fan project, made for fun and not for profit.</p></div>',exit:'<h2>Exit</h2><p>You can close this tab or app now.</p>'}[k];
+function pnl(k){const h={set:'<h2>Settings</h2><div class="row"><button data-p="light">Light</button><button data-p="dark">Dark</button><button class="sws'+(mute?" off":"")+'" data-p="snd">Piece sounds</button><button class="sws'+(musicOff?" off":"")+'" data-p="mus">Music</button></div><p class="mut sm">Now playing: <span class="track-name">'+esc(TRACKS[track].name)+'</span></p><button data-p="skip">Skip track</button>',about:'<h2>About</h2><p>Play chess against anime and game characters, each rated by how they would play. Or watch two of them fight it out.</p>',credits:'<h2>Credits</h2><div class="cred"><p><b>Checkverse</b></p><p>Dreamed up, directed, and endlessly revised by <b>AminoDarling</b> — every character, rule and pixel in this app started as something they asked for.</p><p>Built by <b>Claude</b>, an AI by Anthropic, one request at a time.</p><p class="mut sm">All characters and series belong to their original creators. This is an unofficial fan project, made for fun and not for profit.</p></div>',exit:'<h2>Exit</h2><p>You can close this tab or app now.</p>'}[k];
  $("pn").innerHTML='<div>'+h+'<div class="row"><button data-p="x">Done</button></div></div>';$("pn").style.display="flex"}
-$("pn").onclick=e=>{const p=e.target.dataset.p;if(e.target==$("pn")||p=="x")$("pn").style.display="none";else if(p=="light"||p=="dark")thm(p);else if(p=="mus"){$("mub").onclick();pnl("set")}else if(p=="snd"){mute=!mute;$("mu").classList.toggle("off",!!mute);pnl("set")}};
+$("pn").onclick=e=>{const p=e.target.dataset.p;if(e.target==$("pn")||p=="x")$("pn").style.display="none";else if(p=="light"||p=="dark")thm(p);else if(p=="mus"){$("mub").onclick();pnl("set")}else if(p=="snd"){mute=!mute;$("mu").classList.toggle("off",!!mute);pnl("set")}else if(p=="skip"){nextTrack();pnl("set")}};
 $("home").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;const k=b.dataset.h;
  if(k=="play")enter(()=>show("s1"));else if(k=="watch")enter(()=>{wm=1;wa=null;mh();show("s2")});else if(k=="chars")enter(()=>{wm=0;wa=null;mh();show("s2")});else if(k=="exit"){window.close();pnl("exit")}else pnl(k)};
 $("b1").onclick=home;
@@ -706,10 +729,11 @@ const endGame=fin;
 fin=function(e){endGame(e);setTimeout(()=>{if(!over||$("game").style.display=="none")return;
  const d=document.createElement("div"),won=e=="win",i1=CH.indexOf(ch),i2=ch2?CH.indexOf(ch2):null;d.id="end";d.className=e;
  d.innerHTML=`<b>${won?"Victory":e=="lose"?"Defeat":"Draw"}</b><span>${won?starText(stars):""}</span>`
- +`<div class="erow"><button id="eag">${ch2?"Watch again":"Rematch"}</button><button id="ehome">Home</button></div><small id="erev">Review board</small>`
+ +`<div class="erow"><button id="eag">${ch2?"Watch again":"Rematch"}</button><button id="esel">Choose opponent</button><button id="ehome">Home</button></div><small id="erev">Review board</small>`
  +(won?Array.from({length:36},(_,i)=>`<i style="--x:${Math.random()*200-100|0}px;--y:${Math.random()*200-100|0}px;--d:${i%12/20}s"></i>`).join(""):"");
  d.querySelector("#erev").onclick=()=>d.remove();
  d.querySelector("#eag").onclick=()=>{d.remove();begin(i1,i2)};
+ d.querySelector("#esel").onclick=toSelect;
  d.querySelector("#ehome").onclick=()=>{d.remove();home()};
  $("game").append(d)},isMonika()&&e=="win"?4800:1700)};
 // Game screen layout: top bar, speech bubble, move list, chat history.
@@ -740,7 +764,10 @@ let chat=[];
 new MutationObserver(()=>{const t=$("say").textContent.trim();if(t&&t!="...")chat.push([ch2?"":ch[0],t])}).observe($("say"),{childList:true});
 const beginGame=begin;begin=function(...a){chat=[];$("toast")?.remove();beginGame(...a)};
 const showHelp=helperShow;helperShow=function(h,line,m){chat.push([h[0],line]);showHelp(h,line,m)};
-$("gmm").insertAdjacentHTML("beforebegin",'<button id="gmc">Chat history</button>');
+$("gmm").insertAdjacentHTML("beforebegin",'<button id="gmc">Chat history</button><button id="gmo">Choose opponent</button><button id="gmsk">Skip track (<span class="track-name"></span>)</button>');updateTrackLabels();
+$("gmo").onclick=()=>{$("gm").style.display="none";toSelect()};
+$("gmsk").onclick=nextTrack;
+
 $("game").insertAdjacentHTML("beforeend",'<div id="clog"><div><h2>Chat history</h2><div id="cll"></div><button id="clx">Close</button></div></div>');
 $("gmc").onclick=()=>{$("gm").style.display="none";
  $("cll").innerHTML=chat.map(([w,t])=>`<p>${w?`<b>${esc(w)}</b>`:""}${esc(t)}</p>`).join("")||"<p>No messages yet.</p>";
@@ -761,8 +788,8 @@ function loads(u){return new Promise(res=>{if(!u)return res("");const i=new Imag
 async function endfieldArt(){for(const get of[()=>appleArt(6752642477),()=>"https://cdn.cloudflare.steamstatic.com/steam/apps/4732690/header.jpg",()=>wikiArt("Arknights: Endfield")]){
  try{const u=await loads(await get());if(u)return u}catch(e){}}return""}
 // Anime covers are asked for 10 at a time: one request per title hit AniList's rate limit.
-const ROMAJI={"The 100 Girlfriends Who Really Love You":"Kimi no Koto ga Daisuki na 100-nin no Kanojo","The Apothecary Diaries":"Kusuriya no Hitorigoto","The Disastrous Life of Saiki K.":"Saiki Kusuo no Psi Nan","The Fragrant Flower Blooms with Dignity":"Kaoru Hana wa Rin to Saku","That Time I Got Reincarnated as a Slime":"Tensei shitara Slime Datta Ken"};
-const WPA={"Monster":"Monster (manga)","Bleach":"Bleach (manga)","Overlord":"Overlord (novel series)"};
+const ROMAJI={"Uma Musume: Pretty Derby":"Uma Musume Pretty Derby","The 100 Girlfriends Who Really Love You":"Kimi no Koto ga Daisuki na 100-nin no Kanojo","The Apothecary Diaries":"Kusuriya no Hitorigoto","The Disastrous Life of Saiki K.":"Saiki Kusuo no Psi Nan","The Fragrant Flower Blooms with Dignity":"Kaoru Hana wa Rin to Saku","That Time I Got Reincarnated as a Slime":"Tensei shitara Slime Datta Ken"};
+const WPA={"Uma Musume: Pretty Derby":"Umamusume: Pretty Derby","Monster":"Monster (manga)","Bleach":"Bleach (manga)","Overlord":"Overlord (novel series)"};
 let coverBatch;
 function animeCovers(){return coverBatch||(coverBatch=(async()=>{const names=[...new Set(CH.filter(c=>c[4]=="a").map(c=>c[1]))].filter(n=>!covers[n]),out={};
  for(let i=0;i<names.length;i+=10){const part=names.slice(i,i+10);
@@ -817,4 +844,3 @@ function challenger(){if($("home").style.display=="none"||document.hidden)return
 $("chal").onclick=()=>{$("home").style.display="none";begin(featured)};
 challenger();setInterval(challenger,8000);
 </script></body></html>
-
